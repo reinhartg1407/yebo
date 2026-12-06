@@ -1,0 +1,20 @@
+{
+  "name": "yebo",
+  "private": true,
+  "description": "YEBO: YOUR words, YOUR language. Website, web app and server functions.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "local": "node scripts/dev.js",
+    "vendor": "esbuild node_modules/@supabase/supabase-js/dist/index.mjs --bundle --format=esm --minify --platform=browser --outfile=public/vendor/supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
