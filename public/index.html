@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YEBO: YOUR words, YOUR language</title>
+<meta name="copyright" content="© 2026 REINdev Africa (PTY) LTD">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/assets/yebo-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, warm, friendly; plain words, a product that just works.
+   IDEA: your voice as a green ribbon of sound that turns into letters from every script, landing where your cursor is.
+   PICTURE: a green mic orb sending sound waves that become floating greetings (ሰላም, नमस्ते, مرحبا, Sawubona) above a window typing them.
+   COLOUR and TYPE: white and fresh mint ground, vivid leaf green lead, sunshine yellow accent; Sora titles, Noto Sans for every script.
+   LAYOUT: airy top bar, rounded mint "sheets" for sections, one view at a time, bright green footer. */
+@font-face{font-family:"Flags";unicode-range:U+1F1E6-1F1FF;font-display:swap;
+src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2") format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1611);--ink:light-dark(#0f2a1e,#eefaf3);--soft:light-dark(#4f6a5e,#a7c2b5);
+--mint:light-dark(#eef9f3,#0f2419);--mint2:light-dark(#d4f0e1,#163526);--card:light-dark(#ffffff,#132a1f);--line:light-dark(#d5efe0,#244232);
+--green:light-dark(#0b5a3d,#4fd39a);--leaf:light-dark(#1f8a60,#35b97f);--lime:light-dark(#9fe0bf,#2a7d55);--on:light-dark(#ffffff,#03241a);--racing:#0b5a3d;--racedeep:#033524;
+--sun:light-dark(#ffd24d,#f2b705);--sunsoft:light-dark(#fff5cf,#2e2710);--sky:light-dark(#dff3ff,#13283a);
+--warn:light-dark(#fff6d6,#2b2510);--warnline:light-dark(#f3dc8a,#5a4a17);
+--shadow:0 18px 40px light-dark(rgba(11,90,61,.14),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans Ethiopic","Noto Sans Devanagari","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,"Noto Sans",system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.04}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:10px 0 0}a{color:var(--green)}
+.in{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.sheet{margin:0 max(2vw,8px);border-radius:clamp(24px,3vw,40px);background:var(--mint)}
+.muted{color:var(--soft)}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+.preview{background:var(--sunsoft);padding:8px max(5vw,16px);font-size:14px;text-align:center}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:flex;flex:none;align-items:center;gap:10px;font:700 21px Sora,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+.wm{height:40px;width:auto;display:block}footer .wm{height:44px}.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--leaf),var(--green));display:grid;place-items:center;box-shadow:0 6px 14px rgba(25,196,114,.35);transform:rotate(-6deg)}
+.logo svg{width:18px;height:18px;color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--mint)}
+.links a[aria-current]{background:var(--mint2);color:var(--ink);font-weight:600}
+#navAcct{background:var(--racing);color:#fff}#navAcct[aria-current]{background:var(--sun);color:#2a2100}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 16px "Noto Sans",sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:linear-gradient(180deg,#1a7a55,#0b5a3d 60%,#074a32);border-color:#0b5a3d;color:#fff;box-shadow:0 8px 20px rgba(11,90,61,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#2a2100}
+.btn.big{min-height:54px;padding:12px 28px;font-size:17px}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.logo:focus-visible,.toggle button:focus-visible,.stars button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+/* hero */
+.herowrap{background:radial-gradient(60% 70% at 85% 10%,var(--sunsoft),transparent 70%),radial-gradient(70% 80% at 10% 100%,var(--mint),transparent 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%);padding:0 4px;margin:0 -4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+.stage{position:relative;min-height:clamp(440px,48vw,540px)}
+.stage .blob{position:absolute;inset:4% 0 0 6%;border-radius:44% 56% 48% 52%/52% 44% 56% 48%;background:linear-gradient(150deg,var(--mint2),var(--mint) 55%,var(--sunsoft))}
+.stage svg.waves{position:absolute;left:16%;top:9%;width:80%;height:30%;overflow:visible}
+.orb{position:absolute;left:3%;top:4%;width:clamp(92px,11vw,128px);height:auto;filter:drop-shadow(0 16px 24px rgba(3,53,36,.35))}
+
+.glyph{position:absolute;padding:8px 16px;border-radius:16px;font-weight:600;font-size:clamp(15px,1.7vw,20px);box-shadow:var(--shadow);background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.glyph.g{background:var(--racing);color:#fff;border-color:transparent}.glyph.s{background:var(--sun);color:#2a2100;border-color:transparent}
+.glyph::after{content:"";position:absolute;left:18px;bottom:-7px;width:14px;height:14px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
+.screen{position:absolute;right:0;bottom:0;width:min(92%,560px);background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 60px light-dark(rgba(15,42,30,.16),rgba(0,0,0,.5));overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft);background:var(--mint)}
+.bar b{width:11px;height:11px;border-radius:50%}.bar b:nth-child(1){background:#ff7a6b}.bar b:nth-child(2){background:var(--sun)}.bar b:nth-child(3){background:var(--leaf)}.bar span{margin-left:8px}
+.doc{padding:16px 18px 6px;min-height:150px;font-size:clamp(17px,1.9vw,21px);line-height:1.6}
+.doc .to{color:var(--soft);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.typed{white-space:pre-wrap;overflow-wrap:anywhere}.caret{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pillrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 18px 16px}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--racing);color:#fff;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--sun);animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.keys{color:var(--soft);font-size:14px;display:flex;gap:6px;align-items:center}
+kbd{font:600 13px "Noto Sans",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:3px 8px;box-shadow:0 2px 0 var(--line)}
+@media(prefers-reduced-motion:reduce){.caret,.pill .dot{animation:none}.btn{transition:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card .ic{width:50px;height:50px;border-radius:16px;background:var(--mint2);display:grid;place-items:center;color:var(--green);margin-bottom:14px}
+.card:nth-child(3n+2) .ic{background:var(--sun);color:#2a2100}.card:nth-child(3n) .ic{background:var(--sky);color:light-dark(#0d5c8a,#8fd0ff)}
+.card .ic svg{width:26px;height:26px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.flagbox{background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,28px);margin-top:22px;box-shadow:var(--shadow)}
+.flags{display:flex;flex-wrap:wrap;gap:4px;font:25px/1.2 "Flags","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;justify-content:center}
+.flags span{width:36px;text-align:center;border-radius:8px;transition:transform .15s}.flags span:hover{transform:scale(1.35)}
+.count{font-family:Sora,sans-serif;font-size:clamp(34px,5vw,50px);color:var(--green);line-height:1}
+.stats{display:flex;flex-wrap:wrap;gap:12px}.stats>div{background:var(--card);border-radius:20px;padding:14px 20px;color:var(--soft);font-size:15px;border:1px solid var(--line)}
+.stats>div:nth-child(2) .count{color:light-dark(#b07d00,var(--sun))}
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.strip span{border-radius:999px;padding:8px 16px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.strip span:nth-child(4n+1){background:var(--mint2);border-color:transparent}.strip span:nth-child(4n+3){background:var(--sunsoft);border-color:transparent}
+/* pricing */
+.toggle{display:inline-flex;border-radius:999px;padding:5px;margin-top:20px;background:var(--mint)}
+.toggle button{border:0;background:none;padding:8px 18px;border-radius:999px;font:600 15px "Noto Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:42px}
+.toggle button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:26px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
+.plan.best{background:linear-gradient(170deg,var(--mint2),var(--card) 60%);border:2px solid var(--leaf);box-shadow:var(--shadow)}
+.plan .price{font:700 clamp(34px,4vw,44px) Sora,sans-serif;margin-top:12px;white-space:nowrap}.plan .price small{font:500 15px "Noto Sans",sans-serif;color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}.plan li{margin:8px 0;padding-left:28px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--mint2);color:var(--green);font-size:12px;font-weight:700;display:grid;place-items:center}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;background:var(--sun);color:#2a2100;font-size:13px;font-weight:600;margin-left:8px;vertical-align:3px}
+.note{background:var(--warn);border-radius:16px;padding:12px 16px;margin-top:20px;font-size:15px}
+/* forms */
+.narrow{max-width:580px;margin:0 auto}
+.formcard{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:var(--shadow);border:1px solid var(--line)}
+form{display:grid;gap:14px;margin-top:20px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Noto Sans",sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf)}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:light-dark(#b3261e,#ff8a80);font-weight:600;min-height:1.4em;font-size:15px}
+.ok{background:var(--mint2);border-radius:14px;padding:14px 16px;font-weight:500}
+.stars{display:flex;gap:6px}.stars button{width:50px;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:24px;cursor:pointer;color:var(--soft)}
+.stars button.on{background:var(--sun);border-color:var(--sun);color:#2a2100}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.dl .card{display:flex;flex-direction:column;gap:10px}
+.dl .card .btn{margin-top:auto}
+.os{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--mint2);color:var(--green);font:700 20px Sora,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right;white-space:nowrap}
+.mylangs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mylangs li{display:flex;align-items:center;gap:10px;background:var(--mint);border-radius:16px;padding:8px 8px 8px 14px;font-weight:600}
+.mylangs li:first-child{background:var(--sunsoft)}
+.mylangs .num{width:28px;height:28px;border-radius:50%;background:var(--racing);color:#fff;display:grid;place-items:center;font:700 14px Sora,sans-serif;flex:none}
+.mylangs .nm{flex:1}.mylangs .sm{min-height:40px;padding:6px 12px;font-size:14px}
+.addrow{display:flex;gap:8px;margin-top:6px}.addrow input{flex:1}
+.addlang{display:block;margin-top:14px}
+#lSug button{border-radius:999px;padding:8px 14px;border:1px dashed var(--leaf);background:var(--card);color:var(--ink);font:500 15px "Noto Sans",sans-serif;cursor:pointer;min-height:40px}
+.keycombo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:15px}
+.keycombo kbd{font-size:16px;padding:6px 12px;border-radius:9px}
+.scbox{background:var(--sunsoft);border:2px dashed var(--sun);border-radius:14px;padding:14px 16px;font-weight:600;margin-top:14px}
+.modes{border:0;padding:0;margin:14px 0 0;display:grid;gap:8px}.modes legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.mode{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:16px;padding:12px 14px;font-weight:400;cursor:pointer;border:2px solid transparent}
+.mode:has(input:checked){border-color:var(--leaf);background:var(--mint2)}
+.mode input{width:20px;min-height:20px;margin-top:3px;accent-color:#0b5a3d;flex:none}
+.list{display:grid;gap:10px;margin-top:12px}.list .card{padding:14px 16px}
+footer{background:radial-gradient(80% 120% at 20% 0%,#1f8a60,#0b5a3d 45%,#033524);color:#e4fbee;margin-top:40px;border-radius:clamp(24px,3vw,40px) clamp(24px,3vw,40px) 0 0}footer a{color:#ffffff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}footer p{margin:4px 0}
+footer .logo{color:#fff}footer .logo i{background:var(--sun);box-shadow:none}footer .logo i svg{color:#2a2100}
+.legal{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);margin-top:28px;padding-top:18px;font-size:14px;color:#cdeedd}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:9}
+.toast.show{opacity:1}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stage{min-height:440px}.glyph{font-size:14px;padding:6px 11px}.glyph.x{display:none}.screen{width:100%}.stage svg.waves{left:22%;width:74%}}
+</style>
+</head>
+<body>
+<div class="preview" role="note" id="banner" hidden></div>
+<header><nav aria-label="Main">
+<a class="logo" href="#home" aria-label="YEBO home"><img src="/assets/yebo-wordmark-green.svg" alt="YEBO" class="wm"></a>
+<div class="links">
+<a href="#home">Home</a><a href="/app">Open app</a><a href="#pricing">Pricing</a><a href="#get-app">Download</a><a href="#contact">Contact us</a><a href="#feedback">Feedback</a><a href="#signin" id="navAcct">Sign in</a>
+</div></nav></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="band herowrap"><div class="in hero">
+<div>
+<h1>YOUR words, <span class="hl">YOUR language</span></h1>
+<p class="muted lead">Press one key on your computer and talk. <span class="brand">YEBO</span> works out which language you are speaking, even if you mix them, and types it in that language's own script, in any app.</p>
+<div class="cta"><a class="btn main big" href="/app">Try it free</a><a class="btn big" href="#get-app">Download</a><a class="btn big" href="#pricing">See pricing</a></div>
+<div class="chips"><span class="chip"><b></b>Windows</span><span class="chip"><b></b>Mac</span><span class="chip"><b></b>Linux</span><span class="chip"><b style="background:var(--sun)"></b>Android and iPhone soon</span></div>
+</div>
+<div class="stage" aria-label="Example: a voice turning into greetings in many scripts, typed into an email">
+<div class="blob"></div>
+<svg class="waves" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 80 C60 10 120 150 180 80 S300 10 360 80 S480 150 600 70" fill="none" stroke="var(--leaf)" stroke-width="9" stroke-linecap="round"/>
+<path d="M0 86 C70 40 130 140 200 86 S320 30 390 86 S500 130 600 96" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+<path d="M0 74 C50 120 120 20 190 74 S310 130 380 70 S510 20 600 44" fill="none" stroke="var(--lime)" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>
+<img class="orb" src="/assets/yebo-icon-rounded.svg" alt="">
+<span class="glyph g" style="left:34%;top:2%">Sawubona</span>
+<span class="glyph" style="left:62%;top:0%" lang="am">ሰላም</span>
+<span class="glyph s x" style="left:80%;top:15%" lang="hi">नमस्ते</span>
+<span class="glyph" style="left:46%;top:24%" lang="ar" dir="rtl">مرحبا</span>
+<span class="glyph x" style="left:22%;top:31%">Habari</span>
+<span class="glyph s" style="left:70%;top:34%" lang="yo">Ẹ káàrọ̀</span>
+<div class="screen">
+<div class="bar"><b></b><b></b><b></b><span>New email</span></div>
+<div class="doc"><div class="to">To: Thandi</div><span class="typed" id="typed"></span><span class="caret"></span></div>
+<div class="pillrow"><span class="pill"><span class="dot"></span><span id="heard">Listening · isiZulu + English</span></span><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span></div>
+</div>
+</div>
+</div></div>
+
+<div class="sheet band"><div class="in">
+<div class="head"><h2>Made for how people really talk</h2><p class="muted" style="max-width:44ch;margin:0">No settings to change. Just talk the way you talk with family and friends.</p></div>
+<div class="grid" id="features"></div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="head"><div><h2>Made for everyone</h2><p class="muted lead">From isiZulu, Kiswahili and Yorùbá to Hindi, Arabic and English. African languages get extra care.</p></div>
+<div class="stats"><div><div class="count">500+</div>languages planned</div><div><div class="count" id="nFlags">195</div>countries</div></div></div>
+<div class="strip" aria-label="Some of the languages"><span>isiZulu</span><span>isiXhosa</span><span>Afrikaans</span><span>Sesotho</span><span>Setswana</span><span>Kiswahili</span><span>Yorùbá</span><span>Hausa</span><span>Igbo</span><span lang="am">አማርኛ</span><span>Somali</span><span>chiShona</span><span lang="ar">العربية</span><span lang="hi">हिन्दी</span><span>English</span><span>Français</span><span>Português</span><span>中文</span><span>and hundreds more</span></div>
+<div class="flagbox"><div class="flags" id="flags" aria-label="Flags of every country"></div></div>
+<div class="cta" style="justify-content:center"><a class="btn main big" href="#get-app">Get <span class="brand">YEBO</span></a></div>
+</div></div>
+</section>
+
+<!-- PRICING -->
+<section class="view" id="v-pricing"><div class="band herowrap"><div class="in">
+<h1>Simple pricing</h1>
+<p class="muted">Start free. Upgrade when you dictate every day. Cancel any time.</p>
+<div class="toggle" role="group" aria-label="Billing period"><button id="pM" aria-pressed="true">Monthly</button><button id="pY" aria-pressed="false">Yearly, 2 months free</button></div>
+<div class="plans" id="plans"></div>
+<div class="note"><strong>Placeholder prices.</strong> These are a guess to show the layout, not decided prices. Prices are in South African rand; other countries would see their own currency.</div>
+</div></div></section>
+
+<!-- DOWNLOAD -->
+<section class="view" id="v-get-app"><div class="band herowrap"><div class="in">
+<h1>Download <span class="brand">YEBO</span></h1>
+<p class="muted" id="dlIntro">Create a free account to download. Your account keeps your plan and settings on every device.</p>
+<div class="dl" id="dl"></div>
+<div class="note"><strong>Coming soon.</strong> The desktop app is still being built. Until then, use <a href="/app">YEBO in your browser</a>.</div>
+<h2 style="margin-top:40px">After you install</h2>
+<div class="grid" id="steps"></div>
+</div></div></section>
+
+<!-- SIGN UP / SIGN IN -->
+<section class="view" id="v-signup"><div class="band"><div class="narrow">
+<h1>Create your account</h1><p class="muted">Free to start. No card needed.</p><div class="ok" id="upOk" hidden></div>
+<form id="fUp" novalidate class="formcard">
+<label>Your name<input id="uName" autocomplete="name" required></label>
+<label>Email<input id="uMail" type="email" autocomplete="email" required></label>
+<label>Password<input id="uPw" type="password" autocomplete="new-password" minlength="8" required><span class="muted" style="font-weight:400;font-size:14px">At least 8 characters.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="uTerms" style="width:22px;min-height:22px;margin-top:2px">I agree to the terms of use and privacy policy.</label>
+<div class="err" id="upErr" role="alert"></div>
+<button class="btn main big" type="submit">Create account</button>
+<p class="muted">Already have an account? <a href="#signin">Sign in</a></p>
+</form></div></div></section>
+
+<section class="view" id="v-signin"><div class="band"><div class="narrow">
+<h1>Welcome back</h1>
+<form id="fIn" novalidate class="formcard">
+<label>Email<input id="iMail" type="email" autocomplete="email" required></label>
+<label>Password<input id="iPw" type="password" autocomplete="current-password" required></label>
+<div class="err" id="inErr" role="alert"></div><div id="inOk"></div>
+<button class="btn main big" type="submit">Sign in</button>
+<p class="muted">New here? <a href="#signup">Create an account</a> · <a href="#" id="forgot">Forgot your password?</a></p>
+</form></div></div></section>
+
+<section class="view" id="v-reset"><div class="band"><div class="narrow">
+<h1>Choose a new password</h1>
+<form id="fReset" novalidate class="formcard">
+<label>New password<input id="rPw" type="password" autocomplete="new-password" minlength="8" required><span class="muted" style="font-weight:400;font-size:14px">At least 8 characters.</span></label>
+<div class="err" id="rErr" role="alert"></div>
+<button class="btn main big" type="submit">Save new password</button>
+</form></div></div></section>
+
+<!-- CHECKOUT -->
+<section class="view" id="v-checkout"><div class="band"><div class="narrow">
+<h1>Upgrade to <span id="coPlan">Pro</span></h1>
+<div class="card" style="margin-top:18px"><div class="row"><span id="coLine">Pro, monthly</span><strong id="coAmt" style="white-space:nowrap">R 79</strong></div></div>
+<div class="note" id="coTest" hidden><strong>Test mode.</strong> No real money is taken. On the Paystack page, use the test card 4084 0840 8408 4081, any future date and any 3 numbers.</div>
+<div class="formcard">
+<p class="muted" style="margin:0">You will go to Paystack's secure page to pay with your card, and come straight back here. We never see or keep your card number.</p>
+<div class="err" id="payErr" role="alert"></div>
+<button class="btn main big" type="button" id="payBtn">Pay R 79</button>
+<a class="btn" href="#pricing">Back to plans</a>
+</div></div></div></section>
+
+<!-- ACCOUNT -->
+<section class="view" id="v-account"><div class="band"><div class="in">
+<div class="row"><h1 id="hi">Your account</h1><button class="btn" id="out">Sign out</button></div>
+<div class="grid">
+<div class="card"><h3>Your plan</h3><p class="count" id="aPlan" style="font-size:32px;margin-top:10px">Free</p><p class="muted" id="aPlanNote"></p>
+<div class="cta" style="margin-top:14px" id="aPlanBtns"></div></div>
+<div class="card"><h3>This month</h3><p class="count" id="aUse" style="font-size:32px;margin-top:10px">0 min</p><p class="muted" id="aUseNote">Minutes dictated.</p></div>
+<div class="card"><h3>Your details</h3><p id="aName"></p><p class="muted" id="aMail"></p><div class="cta" style="margin-top:14px"><button class="btn" id="del">Delete account</button></div></div>
+</div>
+<h2 style="margin-top:36px">My languages</h2>
+<p class="muted">Pick up to 5 languages you speak most, with your most used first. YEBO listens for these first, so it gets your words right faster. This follows you to every device you sign in on.</p>
+<div class="card" style="margin-top:16px">
+<ol class="mylangs" id="myLangs" aria-label="Your languages, most used first"></ol>
+<form id="fLang" class="addlang" novalidate style="margin-top:14px"><label for="lIn" style="display:block">Add a language</label>
+<div class="addrow"><input id="lIn" list="langList" placeholder="Type a language, for example isiXhosa" autocomplete="off"><button class="btn main" type="submit">Add</button></div>
+<datalist id="langList"></datalist>
+<div class="err" id="lErr" role="alert"></div></form>
+<div><span class="muted" style="font-size:14px">Popular picks:</span><div class="strip" id="lSug" style="margin-top:8px"></div></div>
+</div>
+<h2 style="margin-top:36px">Dictation shortcut</h2>
+<p class="muted">Choose the keys that start YEBO on your computer. It works in any app.</p>
+<div class="card" style="margin-top:16px">
+<div class="row"><div><div class="muted" style="font-size:14px">Your shortcut</div><div class="keycombo" id="scKeys" aria-live="polite"></div></div>
+<div class="cta" style="margin-top:0"><button class="btn main" id="scChange" type="button">Change shortcut</button><button class="btn" id="scReset" type="button">Use default</button></div></div>
+<p class="scbox" id="scBox" hidden>Press the keys you want now, for example Ctrl + Shift + Space. Press Esc to cancel.</p>
+<div class="err" id="scErr" role="alert"></div>
+<fieldset class="modes"><legend>How should it work?</legend>
+<label class="mode"><input type="radio" name="scMode" value="toggle"><span><strong>Press to start, press again to stop</strong><br><span class="muted">Good for long messages. Your hands are free while you talk.</span></span></label>
+<label class="mode"><input type="radio" name="scMode" value="hold"><span><strong>Hold to talk</strong><br><span class="muted">Hold the keys while you speak and let go when you are done.</span></span></label>
+</fieldset>
+</div>
+<h2 style="margin-top:36px">Download the app</h2>
+<div class="dl" id="dl2"></div>
+<h2 style="margin-top:36px">Payments</h2>
+<div id="pays"></div>
+</div></div></section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact"><div class="band"><div class="in hero" style="align-items:start">
+<div><h1>Contact us</h1><p class="muted">Questions about your account, payments or a language you need? Write to us and we will reply by email, usually within two working days.</p>
+<div class="card" style="margin-top:22px"><h3>Other ways to reach us</h3><p>Email: <span id="contactMail">hello@yourdomain.co.za</span></p><p class="muted">Based in South Africa. Replies in English, and in other languages where we can.</p></div></div>
+<div><form id="fCon" novalidate class="formcard" style="margin-top:0">
+<div class="two"><label>Your name<input id="kName" autocomplete="name"></label><label>Email<input id="kMail" type="email" autocomplete="email"></label></div>
+<label>What is it about?<select id="kTopic"><option>A question</option><option>My account or sign in</option><option>Payments and billing</option><option>A problem with the app</option><option>Business or schools</option><option>Something else</option></select></label>
+<label>Message<textarea id="kMsg"></textarea></label>
+<div class="err" id="kErr" role="alert"></div>
+<button class="btn main big" type="submit">Send message</button>
+<div id="kOk"></div>
+</form></div>
+</div></div></section>
+
+<!-- FEEDBACK -->
+<section class="view" id="v-feedback"><div class="band"><div class="narrow">
+<h1>Tell us what you think</h1><p class="muted">Your ideas decide what we build next. Which language should we add or improve?</p>
+<form id="fFb" novalidate class="formcard">
+<div><span style="font-weight:600;font-size:15px">How happy are you?</span><div class="stars" id="stars" role="radiogroup" aria-label="Rating out of 5" style="margin-top:6px"></div></div>
+<label>Type of feedback<select id="fType"><option>An idea</option><option>Something did not work</option><option>A language to add</option><option>Wrong words or spelling</option><option>Praise</option></select></label>
+<label>Language it is about (optional)<input id="fbLang" placeholder="For example isiXhosa, Twi or Tamil"></label>
+<label>Your feedback<textarea id="fMsg"></textarea></label>
+<div class="err" id="fErr" role="alert"></div>
+<button class="btn main big" type="submit">Send feedback</button>
+</form>
+<div id="fList"></div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="in cols">
+<div><a class="logo" href="#home" aria-label="YEBO home"><img src="/assets/yebo-wordmark-white.svg" alt="YEBO" class="wm"></a><p>YOUR words, YOUR language</p></div>
+<div><h3>Product</h3><p><a href="/app">Open the app</a></p><p><a href="#pricing">Pricing</a></p><p><a href="#get-app">Download</a></p></div>
+<div><h3>Help</h3><p><a href="#contact">Contact us</a></p><p><a href="#feedback">Feedback</a></p></div>
+<div><h3>Account</h3><p><a href="#signup">Create account</a></p><p><a href="#signin">Sign in</a></p></div>
+</div>
+<div class="in legal"><span>© <span id="yr">2026</span> REINdev Africa (PTY) LTD. All rights reserved.</span><span>YEBO is a product of REINdev Africa (PTY) LTD, South Africa.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>
